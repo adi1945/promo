@@ -125,7 +125,7 @@ footer{text-align:center;padding:22px;background:var(--sky);font-size:.95rem}
 </main>
 <footer>Latihan mandiri, bukan soal resmi TKA.</footer>
 <script>
-const WA=""; // isi nomor WhatsApp penjual, format 628xxxxxxxxxx
+const WA="6285883309029";
 if(WA){const b=document.getElementById("beli");b.textContent="Pesan lewat WhatsApp ➜";b.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, saya mau pesan latihan TKA Matematika kelas 6.")}
 const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add("tampak");io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll(".muncul").forEach(e=>io.observe(e));
