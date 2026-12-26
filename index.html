@@ -3,95 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latihan TKA Matematika Kelas 6</title>
+<title>Aplikasi Latihan TKA Matematika Kelas 6 · Promo Rp99.000</title>
+<meta name="description" content="Aplikasi latihan TKA Matematika SD kelas 6: 90 soal penalaran bergambar, skor dan pembahasan otomatis.">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<link href="gaya.css" rel="stylesheet">
 <style>
-:root{--ink:#14245c;--kuning:#ffd84d}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#bfe8ff,#fffaf0) fixed;line-height:1.5;min-height:100vh}
-main{max-width:620px;margin:auto;padding:14px}
-h1,button{font-family:"Baloo 2",Nunito,sans-serif}
-h1{font-size:1.6rem;text-align:center;line-height:1.2}
-nav{display:flex;gap:8px;margin:10px 0}
-button{font-weight:800;font-size:1rem;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;cursor:pointer}
-button:disabled{cursor:default;color:var(--ink)}
-nav button{flex:1}
-nav button[aria-pressed=true],.utama,.opsi.dipilih{background:var(--kuning)}
-.status{display:flex;justify-content:space-between;font-weight:800}
-.bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin:4px 0 12px}
-.bar i{display:block;height:100%;background:#4cc06a;transition:width .3s}
-.kartu{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;box-shadow:0 7px 0 var(--ink)}
-#gambar{max-width:230px;margin:0 auto 8px}
-#gambar img{display:block;max-width:100%;max-height:180px;margin:auto}
-#gambar svg text{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
-#soal{font-weight:800;font-size:1.08rem;margin-bottom:6px}
-#petunjuk{color:#6b2fb3;font-weight:800;font-size:.95rem;margin-bottom:8px}
-table{border-collapse:collapse;width:100%;margin-bottom:10px}td{border:1px solid #8cbfe0;padding:3px 4px;font-size:.88rem;overflow-wrap:anywhere}tr:first-child td{background:#d9eefb;font-weight:800}
-.opsi{display:block;width:100%;text-align:left;font-weight:600;margin-bottom:8px}
-.opsi.ok{background:#bdf0c2}.opsi.salah{background:#ffd0d3}
-.baris{border:2px solid #a9d8f3;border-radius:12px;padding:8px;margin-bottom:8px}.baris button{margin:6px 8px 0 0}
-#bahas{background:#fff4c7;border:2px dashed #f0b429;border-radius:12px;padding:8px 12px;margin-bottom:10px}
-.utama{display:block;width:100%;font-size:1.15rem}
-.utama:disabled{opacity:.45}
-[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{background:var(--cream);overflow-x:hidden}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+section{padding:60px 0}
+h2{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.15;text-align:center;margin-bottom:28px}
+.hero{background:linear-gradient(160deg,#14245c,#3b2a86);color:#fff;padding:48px 0 60px}
+.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+h1{font-size:clamp(2.2rem,5.6vw,4rem);line-height:1.05}
+h1 em{font-style:normal;color:var(--yellow)}
+.hero p{font-size:1.2rem;margin:16px 0 26px}
+.hero .btn{box-shadow:0 6px 0 #000a}
+.hp{width:min(270px,75vw);margin:auto;border:10px solid #0b1438;border-radius:34px;overflow:hidden;box-shadow:0 26px 50px #0007;animation:bob 5s ease-in-out infinite}
+.jalan{background:var(--yellow);border-block:3px solid var(--ink);white-space:nowrap;overflow:hidden;font:800 1.3rem "Baloo 2",sans-serif;padding:8px 0}
+.jalan div{display:inline-block;animation:jalan 22s linear infinite}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kartu{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:20px;box-shadow:0 6px 0 var(--ink)}
+.kartu b{display:block;font:800 1.3rem "Baloo 2",sans-serif;margin-bottom:4px}
+.masalah{background:#fff4c2}
+.layar{background:var(--sky)}
+.layar figure{text-align:center;font-weight:800}
+.layar img{border:6px solid var(--ink);border-radius:24px;margin:0 auto 10px;width:min(100%,260px)}
+details{background:#fff;border:3px solid var(--ink);border-radius:16px;padding:12px 18px;margin-bottom:12px}
+summary{font-weight:800;cursor:pointer}
+.akhir{text-align:center;background:linear-gradient(var(--cream),var(--sky))}
+.harga{max-width:440px;margin:auto;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:26px;box-shadow:0 9px 0 var(--ink);text-align:center}
+.harga strong{display:block;font:800 3.4rem "Baloo 2",sans-serif;color:var(--red)}
+.harga ul{list-style:none;margin:10px 0 20px;font-weight:800}
+.hp.sampul{width:min(300px,75vw)}
+.muncul{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.muncul.tampak{opacity:1;transform:none}
+footer{text-align:center;padding:22px;background:var(--sky);font-size:.95rem}
+@keyframes bob{50%{transform:translateY(-12px)}}
+@keyframes jalan{to{transform:translateX(-50%)}}
+@media(max-width:760px){
+ .hero .wrap,.grid{grid-template-columns:1fr}
+ .hero{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.muncul{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<main>
-  <h1>Latihan TKA Matematika Kelas 6 ⭐</h1>
-  <nav id="paket"></nav>
-  <div class="status"><span id="nomor"></span><span id="skor" aria-live="polite"></span></div>
-  <div class="bar"><i id="maju"></i></div>
-  <div class="kartu">
-    <div id="gambar"></div>
-    <p id="soal"></p>
-    <table id="tabel"></table>
-    <p id="petunjuk"></p>
-    <div id="jawab"></div>
-    <p id="bahas" aria-live="polite"></p>
-    <button class="utama" id="aksi"></button>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Anak kelas 6 sudah siap <em>TKA Matematika?</em></h1>
+      <p>Aplikasi latihan penalaran bergambar yang dibuka langsung dari HP. Tanpa instal.</p>
+      <a class="btn" href="#harga">Lihat promo Rp99.000 ➜</a>
+    </div>
+    <img class="hp sampul" src="img/sampul.jpg" width="867" height="1300" alt="Paket Sukses TKA Matematika SD Kelas 6">
   </div>
+</header>
+
+<div class="jalan" aria-hidden="true"><div>⭐ 90 soal &nbsp; ⭐ 3 paket &nbsp; ⭐ bergambar &nbsp; ⭐ skor otomatis &nbsp; ⭐ pembahasan &nbsp; ⭐ 90 soal &nbsp; ⭐ 3 paket &nbsp; ⭐ bergambar &nbsp; ⭐ skor otomatis &nbsp; ⭐ pembahasan &nbsp; </div></div>
+
+<main>
+<section>
+  <div class="wrap">
+    <h2>Mengapa latihan soal itu penting?</h2>
+    <div class="grid">
+      <div class="kartu muncul"><b>Kenal bentuk soal</b>Anak tidak kaget saat bertemu pilihan ganda kompleks atau benar-salah.</div>
+      <div class="kartu muncul"><b>Terbiasa bernalar</b>Soal cerita melatih anak memilih langkah, bukan sekadar mengingat rumus.</div>
+      <div class="kartu muncul"><b>Tahu yang lemah</b>Dari jawaban yang salah, orang tua tahu materi mana yang perlu diulang.</div>
+    </div>
+  </div>
+</section>
+
+<section class="masalah">
+  <div class="wrap">
+    <h2>Hafal rumus, tapi bingung di soal cerita?</h2>
+    <div class="grid">
+      <div class="kartu muncul"><b>Soal bercerita</b>Anak berlatih membaca situasi dulu, baru menghitung.</div>
+      <div class="kartu muncul"><b>Bertahap</b>Banyak soal butuh lebih dari satu langkah hitung.</div>
+      <div class="kartu muncul"><b>Langsung dibahas</b>Setelah selesai, cara mengerjakan muncul di tiap nomor.</div>
+    </div>
+  </div>
+</section>
+
+<section class="layar">
+  <div class="wrap">
+    <h2>Begini tampilannya</h2>
+    <div class="grid">
+      <figure class="muncul"><img src="img/layar_kompleks.jpg" width="390" height="780" alt="Soal dengan lebih dari satu jawaban"><figcaption>1. Kerjakan soal bergambar</figcaption></figure>
+      <figure class="muncul"><img src="img/layar_skor.jpg" width="390" height="780" alt="Skor setelah selesai"><figcaption>2. Lihat skor</figcaption></figure>
+      <figure class="muncul"><img src="img/layar_bahas.jpg" width="390" height="780" alt="Pembahasan soal"><figcaption>3. Pelajari pembahasan</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="harga">
+  <div class="wrap">
+    <div class="harga">
+      <h2>Promo akhir tahun</h2>
+      <strong>Rp99.000</strong>
+      <ul><li>✅ 3 paket, 90 soal bergambar</li><li>✅ Skor otomatis</li><li>✅ Pembahasan tiap nomor</li><li>✅ Dibuka dari HP, tanpa instal</li></ul>
+      <a class="btn" id="beli">Pemesanan segera dibuka</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Pertanyaan orang tua</h2>
+    <details><summary>Perlu instal aplikasi?</summary><p>Tidak. Cukup buka di browser HP, tablet, atau komputer yang tersambung internet.</p></details>
+    <details><summary>Apakah ini soal resmi TKA?</summary><p>Bukan. Ini latihan mandiri untuk membiasakan anak dengan soal penalaran.</p></details>
+    <details><summary>Ada bentuk soal apa saja?</summary><p>Pilihan ganda, pilihan ganda kompleks, dan benar atau salah.</p></details>
+  </div>
+</section>
+
+<section class="akhir">
+  <div class="wrap">
+    <h2>Dampingi anak berlatih mulai hari ini</h2>
+    <a class="btn" href="#harga">Ambil promo Rp99.000 ➜</a>
+  </div>
+</section>
 </main>
-<script src="soal.js"></script>
+<footer>Latihan mandiri, bukan soal resmi TKA.</footer>
 <script>
-const $=id=>document.getElementById(id);
-const PETUNJUK={PG:"Pilih satu jawaban.",PGK:"Pilih semua jawaban yang benar, lalu tekan Cek.",KAT:"Tentukan Benar atau Salah, lalu tekan Cek."};
-let p="A",i=0,skor=0,jawab,dicek,tamat;
-function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
-function tombol(teks,dipilih,tanda,klik){const b=el("button","opsi"+(dipilih?" dipilih":"")+(tanda?" "+tanda:""),teks);b.disabled=dicek;b.onclick=klik;return b}
-function mulai(x){p=x;i=0;skor=0;tamat=false;baru()}
-function baru(){jawab=SOAL[p][i].jenis==="PG"?null:SOAL[p][i].jenis==="PGK"?[]:{};dicek=false;tampil()}
-const lengkap=q=>q.jenis==="PG"?jawab!=null:q.jenis==="PGK"?jawab.length>0:q.opsi.every((_,k)=>k in jawab);
-const betul=q=>q.jenis==="PG"?jawab===q.kunci:q.jenis==="PGK"?q.kunci.every((v,k)=>v===jawab.includes(k)):q.kunci.every((v,k)=>v===jawab[k]);
-function cek(){dicek=true;if(betul(SOAL[p][i]))skor++;tampil()}
-function tampil(){
-  const Q=SOAL[p],q=Q[i];
-  $("paket").replaceChildren(...Object.keys(SOAL).map(x=>{const b=el("button",null,"Paket "+x);b.setAttribute("aria-pressed",x===p);
-    b.onclick=()=>{if(x!==p&&(i===0&&!dicek||tamat||confirm("Ganti paket? Skor saat ini hilang.")))mulai(x)};return b}));
-  $("nomor").textContent=tamat?"Selesai":`Soal ${i+1} dari ${Q.length}`;
-  $("skor").textContent=`⭐ ${skor}`;
-  $("maju").style.width=(tamat?100:(i+dicek)/Q.length*100)+"%";
-  $("gambar").innerHTML=tamat?"":q.gambar;
-  $("soal").textContent=tamat?`Skormu ${skor} dari ${Q.length}. `+(skor>=24?"Hebat sekali! 🏆":"Terus berlatih, kamu pasti bisa! 💪"):q.soal;
-  $("tabel").replaceChildren(...(tamat?[]:q.tabel||[]).map(r=>{const tr=el("tr");tr.append(...r.map(c=>el("td",null,c)));return tr}));
-  $("petunjuk").textContent=tamat?"":PETUNJUK[q.jenis];
-  $("jawab").replaceChildren(...(tamat?[]:q.opsi).map((t,k)=>{
-    if(q.jenis==="PG")return tombol("ABCD"[k]+". "+t,jawab===k,dicek&&(k===q.kunci?"ok":jawab===k?"salah":""),()=>{jawab=k;cek()});
-    if(q.jenis==="PGK"){const a=jawab.includes(k);return tombol((a?"☑ ":"☐ ")+t,a,dicek&&(q.kunci[k]?"ok":a?"salah":""),()=>{jawab=a?jawab.filter(n=>n!==k):[...jawab,k];tampil()})}
-    const d=el("div","baris");d.append(el("p",null,`${k+1}. ${t}`),...[true,false].map(v=>{const b=tombol(v?"Benar":"Salah",jawab[k]===v,dicek&&(q.kunci[k]===v?"ok":jawab[k]===v?"salah":""),()=>{jawab[k]=v;tampil()});b.style.cssText="display:inline-block;width:auto";return b}));
-    return d}));
-  $("bahas").hidden=tamat||!dicek;
-  $("bahas").textContent=dicek&&!tamat?(betul(q)?"Hebat! ":"Belum tepat. ")+q.bahas:"";
-  $("aksi").hidden=!tamat&&!dicek&&q.jenis==="PG";
-  $("aksi").disabled=!tamat&&!dicek&&!lengkap(q);
-  $("aksi").textContent=tamat?"Ulangi ↺":!dicek?"Cek jawaban":i<Q.length-1?"Lanjut ➜":"Lihat hasil ➜";
-}
-$("aksi").onclick=()=>{
-  if(tamat)return mulai(p);
-  if(!dicek)return cek();
-  if(i<SOAL[p].length-1){i++;baru()}else{tamat=true;tampil()}
-  scrollTo(0,0)};
-mulai("A");
+const WA=""; // isi nomor WhatsApp penjual, format 628xxxxxxxxxx
+if(WA){const b=document.getElementById("beli");b.textContent="Pesan lewat WhatsApp ➜";b.href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo, saya mau pesan latihan TKA Matematika kelas 6.")}
+const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.add("tampak");io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".muncul").forEach(e=>io.observe(e));
 </script>
 </body>
 </html>
