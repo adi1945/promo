@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan TKA Matematika Kelas 6</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14245c;--kuning:#ffd84d}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;color:var(--ink);background:linear-gradient(#bfe8ff,#fffaf0) fixed;line-height:1.5;min-height:100vh}
+main{max-width:620px;margin:auto;padding:14px}
+h1,button{font-family:"Baloo 2",Nunito,sans-serif}
+h1{font-size:1.6rem;text-align:center;line-height:1.2}
+nav{display:flex;gap:8px;margin:10px 0}
+button{font-weight:800;font-size:1rem;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 12px;cursor:pointer}
+button:disabled{cursor:default;color:var(--ink)}
+nav button{flex:1}
+nav button[aria-pressed=true],.utama,.opsi.dipilih{background:var(--kuning)}
+.status{display:flex;justify-content:space-between;font-weight:800}
+.bar{height:12px;background:#fff;border:2px solid var(--ink);border-radius:9px;overflow:hidden;margin:4px 0 12px}
+.bar i{display:block;height:100%;background:#4cc06a;transition:width .3s}
+.kartu{background:#fff;border:3px solid var(--ink);border-radius:22px;padding:16px;box-shadow:0 7px 0 var(--ink)}
+#gambar{max-width:230px;margin:0 auto 8px}
+#gambar img{display:block;max-width:100%;max-height:180px;margin:auto}
+#gambar svg text{font-family:"Segoe UI Emoji","Apple Color Emoji",sans-serif}
+#soal{font-weight:800;font-size:1.08rem;margin-bottom:6px}
+#petunjuk{color:#6b2fb3;font-weight:800;font-size:.95rem;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;margin-bottom:10px}td{border:1px solid #8cbfe0;padding:3px 4px;font-size:.88rem;overflow-wrap:anywhere}tr:first-child td{background:#d9eefb;font-weight:800}
+.opsi{display:block;width:100%;text-align:left;font-weight:600;margin-bottom:8px}
+.opsi.ok{background:#bdf0c2}.opsi.salah{background:#ffd0d3}
+.baris{border:2px solid #a9d8f3;border-radius:12px;padding:8px;margin-bottom:8px}.baris button{margin:6px 8px 0 0}
+#bahas{background:#fff4c7;border:2px dashed #f0b429;border-radius:12px;padding:8px 12px;margin-bottom:10px}
+.utama{display:block;width:100%;font-size:1.15rem}
+.utama:disabled{opacity:.45}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Latihan TKA Matematika Kelas 6 ⭐</h1>
+  <nav id="paket"></nav>
+  <div class="status"><span id="nomor"></span><span id="skor" aria-live="polite"></span></div>
+  <div class="bar"><i id="maju"></i></div>
+  <div class="kartu">
+    <div id="gambar"></div>
+    <p id="soal"></p>
+    <table id="tabel"></table>
+    <p id="petunjuk"></p>
+    <div id="jawab"></div>
+    <p id="bahas" aria-live="polite"></p>
+    <button class="utama" id="aksi"></button>
+  </div>
+</main>
+<script src="soal.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const PETUNJUK={PG:"Pilih satu jawaban.",PGK:"Pilih semua jawaban yang benar, lalu tekan Cek.",KAT:"Tentukan Benar atau Salah, lalu tekan Cek."};
+let p="A",i=0,skor=0,jawab,dicek,tamat;
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function tombol(teks,dipilih,tanda,klik){const b=el("button","opsi"+(dipilih?" dipilih":"")+(tanda?" "+tanda:""),teks);b.disabled=dicek;b.onclick=klik;return b}
+function mulai(x){p=x;i=0;skor=0;tamat=false;baru()}
+function baru(){jawab=SOAL[p][i].jenis==="PG"?null:SOAL[p][i].jenis==="PGK"?[]:{};dicek=false;tampil()}
+const lengkap=q=>q.jenis==="PG"?jawab!=null:q.jenis==="PGK"?jawab.length>0:q.opsi.every((_,k)=>k in jawab);
+const betul=q=>q.jenis==="PG"?jawab===q.kunci:q.jenis==="PGK"?q.kunci.every((v,k)=>v===jawab.includes(k)):q.kunci.every((v,k)=>v===jawab[k]);
+function cek(){dicek=true;if(betul(SOAL[p][i]))skor++;tampil()}
+function tampil(){
+  const Q=SOAL[p],q=Q[i];
+  $("paket").replaceChildren(...Object.keys(SOAL).map(x=>{const b=el("button",null,"Paket "+x);b.setAttribute("aria-pressed",x===p);
+    b.onclick=()=>{if(x!==p&&(i===0&&!dicek||tamat||confirm("Ganti paket? Skor saat ini hilang.")))mulai(x)};return b}));
+  $("nomor").textContent=tamat?"Selesai":`Soal ${i+1} dari ${Q.length}`;
+  $("skor").textContent=`⭐ ${skor}`;
+  $("maju").style.width=(tamat?100:(i+dicek)/Q.length*100)+"%";
+  $("gambar").innerHTML=tamat?"":q.gambar;
+  $("soal").textContent=tamat?`Skormu ${skor} dari ${Q.length}. `+(skor>=24?"Hebat sekali! 🏆":"Terus berlatih, kamu pasti bisa! 💪"):q.soal;
+  $("tabel").replaceChildren(...(tamat?[]:q.tabel||[]).map(r=>{const tr=el("tr");tr.append(...r.map(c=>el("td",null,c)));return tr}));
+  $("petunjuk").textContent=tamat?"":PETUNJUK[q.jenis];
+  $("jawab").replaceChildren(...(tamat?[]:q.opsi).map((t,k)=>{
+    if(q.jenis==="PG")return tombol("ABCD"[k]+". "+t,jawab===k,dicek&&(k===q.kunci?"ok":jawab===k?"salah":""),()=>{jawab=k;cek()});
+    if(q.jenis==="PGK"){const a=jawab.includes(k);return tombol((a?"☑ ":"☐ ")+t,a,dicek&&(q.kunci[k]?"ok":a?"salah":""),()=>{jawab=a?jawab.filter(n=>n!==k):[...jawab,k];tampil()})}
+    const d=el("div","baris");d.append(el("p",null,`${k+1}. ${t}`),...[true,false].map(v=>{const b=tombol(v?"Benar":"Salah",jawab[k]===v,dicek&&(q.kunci[k]===v?"ok":jawab[k]===v?"salah":""),()=>{jawab[k]=v;tampil()});b.style.cssText="display:inline-block;width:auto";return b}));
+    return d}));
+  $("bahas").hidden=tamat||!dicek;
+  $("bahas").textContent=dicek&&!tamat?(betul(q)?"Hebat! ":"Belum tepat. ")+q.bahas:"";
+  $("aksi").hidden=!tamat&&!dicek&&q.jenis==="PG";
+  $("aksi").disabled=!tamat&&!dicek&&!lengkap(q);
+  $("aksi").textContent=tamat?"Ulangi ↺":!dicek?"Cek jawaban":i<Q.length-1?"Lanjut ➜":"Lihat hasil ➜";
+}
+$("aksi").onclick=()=>{
+  if(tamat)return mulai(p);
+  if(!dicek)return cek();
+  if(i<SOAL[p].length-1){i++;baru()}else{tamat=true;tampil()}
+  scrollTo(0,0)};
+mulai("A");
+</script>
+</body>
+</html>
